@@ -15,5 +15,39 @@ public class CatalogoTest {
 
     }
 
-    
+    @Test 
+
+    public void noEncontrar(){
+        assertNull(miCatalogo.buscar("FIG-01"));
+    }
+
+    @Test
+
+    public void encontrado(){
+        miCatalogo.anadir(sven);
+        assertEquals(sven, miCatalogo.buscar("FIG-01"));
+        
+    }
+
+    @Test
+
+    public void siguienteEncontrado(){
+        //TODO 
+
+    }
+
+    @Test
+
+    public void anadirOK(){
+        assertTrue(miCatalogo.anadir(sven));
+        assertFalse(miCatalogo.anadir(sven));
+    }
+
+    @Test
+
+    public void lleno(){
+        Catalogo lleno = new Catalogo(1);
+        lleno.anadir(sven);
+        assertFalse(lleno.anadir(new Producto("FIG-02", "Belen", Categoria.NAVIDAD, 12.0)));
+    }
 }
